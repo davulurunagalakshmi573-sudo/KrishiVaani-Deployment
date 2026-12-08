@@ -1,0 +1,921 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KrishiVaani - Order Management</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+
+        body {
+            background: #f5f8f3;
+            color: #26352a;
+        }
+
+        /* HEADER */
+
+        header {
+            background: #ffffff;
+            padding: 18px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+        }
+
+        .logo {
+            font-size: 27px;
+            font-weight: 800;
+            color: #236b36;
+        }
+
+        nav {
+            display: flex;
+            gap: 28px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: #435347;
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 600;
+            transition: 0.2s;
+        }
+
+        nav a:hover,
+        nav a.active {
+            color: #23813c;
+        }
+
+        /* MAIN CONTAINER */
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 35px auto;
+        }
+
+        .hero {
+            background: linear-gradient(120deg, #e2f3e4, #f4faef);
+            padding: 35px;
+            border-radius: 18px;
+            margin-bottom: 30px;
+        }
+
+        .hero h1 {
+            color: #1b5e20;
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .hero p {
+            color: #607363;
+            line-height: 1.6;
+        }
+
+        /* CARDS */
+
+        .card {
+            background: white;
+            padding: 28px;
+            border-radius: 16px;
+            margin-bottom: 28px;
+            box-shadow: 0 4px 18px rgba(0,0,0,0.05);
+            border: 1px solid #edf1e9;
+        }
+
+        .card-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 22px;
+        }
+
+        .card-heading h2 {
+            color: #246b36;
+            font-size: 21px;
+        }
+
+        .card-description {
+            color: #718073;
+            font-size: 14px;
+            margin-top: -12px;
+            margin-bottom: 22px;
+            line-height: 1.6;
+        }
+
+        /* FORM */
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #405344;
+            font-size: 14px;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 13px 14px;
+            border: 1px solid #dce5dc;
+            border-radius: 9px;
+            outline: none;
+            font-size: 14px;
+            background: #fcfefb;
+            transition: 0.2s;
+        }
+
+        .form-group input:focus {
+            border-color: #39934d;
+            box-shadow: 0 0 0 3px rgba(57,147,77,0.1);
+        }
+
+        /* BUTTONS */
+
+        .btn {
+            padding: 12px 21px;
+            border: none;
+            border-radius: 9px;
+            background: #27823e;
+            color: white;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 14px;
+            transition: 0.2s;
+        }
+
+        .btn:hover {
+            background: #1b612e;
+            transform: translateY(-1px);
+        }
+
+        .secondary-btn {
+            background: #e8f4e9;
+            color: #246b36;
+        }
+
+        .secondary-btn:hover {
+            background: #d7ead9;
+        }
+
+        /* TABLE */
+
+        .table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            min-width: 650px;
+            border-collapse: collapse;
+            margin-top: 12px;
+        }
+
+        th {
+            background: #edf6ed;
+            color: #286a38;
+            padding: 15px;
+            text-align: left;
+            font-size: 13px;
+            white-space: nowrap;
+        }
+
+        td {
+            padding: 15px;
+            border-bottom: 1px solid #edf0eb;
+            font-size: 14px;
+            vertical-align: middle;
+        }
+
+        tbody tr:hover {
+            background: #f8fbf7;
+        }
+
+        /* STATUS BADGES */
+
+        .status {
+            display: inline-block;
+            padding: 7px 13px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .pending {
+            background: #fff3d6;
+            color: #9b6900;
+        }
+
+        .confirmed {
+            background: #dff3e3;
+            color: #23723a;
+        }
+
+        .ready {
+            background: #e0edff;
+            color: #245caa;
+        }
+
+        .completed {
+            background: #d5f0e6;
+            color: #176b4b;
+        }
+
+        .cancelled {
+            background: #ffe3e3;
+            color: #b52e2e;
+        }
+
+        .status-cell {
+            min-width: 170px;
+        }
+
+        .status-select {
+            width: 100%;
+            padding: 9px;
+            border: 1px solid #dce5dc;
+            border-radius: 7px;
+            margin-bottom: 8px;
+            outline: none;
+        }
+
+        .status-cell .btn {
+            padding: 9px 14px;
+        }
+
+        /* MESSAGES */
+
+        #message,
+        #ordersMessage,
+        #trackingMessage {
+            margin-top: 15px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .empty-message {
+            text-align: center;
+            padding: 30px;
+            color: #7b897c;
+        }
+
+        .section-tag {
+            color: #478452;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+        }
+
+        footer {
+            margin-top: 45px;
+            background: #174f2b;
+            color: white;
+            text-align: center;
+            padding: 23px;
+            font-size: 14px;
+        }
+
+        /* RESPONSIVE */
+
+        @media(max-width: 700px) {
+            header {
+                padding: 18px 5%;
+            }
+
+            nav {
+                gap: 15px;
+            }
+
+            .container {
+                width: 94%;
+            }
+
+            .hero {
+                padding: 25px;
+            }
+
+            .hero h1 {
+                font-size: 26px;
+            }
+
+            .card {
+                padding: 20px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">🌾 KrishiVaani</div>
+
+    <nav>
+        <a href="/">Home</a>
+        <a href="/crops.html">Crops</a>
+        <a href="/orders.html" class="active">Orders</a>
+        <a href="/prediction.html">Price Prediction</a>
+    </nav>
+</header>
+
+<div class="container">
+
+    <section class="hero">
+        <div class="section-tag">MARKETPLACE MANAGEMENT</div>
+        <h1>Order Management 📦</h1>
+        <p>Place crop orders, track purchases and manage order status easily through KrishiVaani.</p>
+    </section>
+
+    <!-- PLACE NEW ORDER -->
+
+    <section class="card">
+
+        <div class="card-heading">
+            <h2>🛒 Place a New Order</h2>
+        </div>
+
+        <p class="card-description">
+            Enter the crop ID, buyer details and required quantity to place your order.
+        </p>
+
+        <form id="orderForm">
+
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label for="cropId">Crop ID</label>
+                    <input type="number" id="cropId"
+                        placeholder="Example: 3"
+                        required min="1">
+                </div>
+
+                <div class="form-group">
+                    <label for="buyerName">Buyer Name</label>
+                    <input type="text" id="buyerName"
+                        placeholder="Enter buyer name"
+                        required>
+                </div>
+
+                <div class="form-group">
+                    <label for="orderQuantity">Quantity</label>
+                    <input type="number" id="orderQuantity"
+                        placeholder="Enter quantity"
+                        required min="0.01" step="0.01">
+                </div>
+
+            </div>
+
+            <button type="submit" class="btn">
+                + Place Order
+            </button>
+
+            <div id="message"></div>
+
+        </form>
+
+    </section>
+
+
+    <!-- BUYER ORDER TRACKING -->
+
+    <section class="card">
+
+        <div class="card-heading">
+            <h2>🔍 Track Your Orders</h2>
+        </div>
+
+        <p class="card-description">
+            Enter your buyer name to check your order history and current delivery status.
+        </p>
+
+        <div class="form-group">
+            <label for="trackingBuyerName">Buyer Name</label>
+            <input type="text"
+                id="trackingBuyerName"
+                placeholder="Enter your buyer name">
+        </div>
+
+        <button type="button" class="btn"
+            onclick="trackBuyerOrders()">
+            Track Orders
+        </button>
+
+        <div id="trackingMessage"></div>
+        <div id="buyerOrdersTable"></div>
+
+    </section>
+
+
+    <!-- EXISTING ORDERS -->
+
+    <section class="card">
+
+        <div class="card-heading">
+            <h2>📋 All Existing Orders</h2>
+
+            <button type="button"
+                class="btn secondary-btn"
+                onclick="loadOrders()">
+                ↻ Refresh
+            </button>
+        </div>
+
+        <div id="ordersMessage"></div>
+
+        <div id="ordersTable">
+            <p class="empty-message">Loading orders...</p>
+        </div>
+
+    </section>
+
+</div>
+
+<footer>
+    © 2026 KrishiVaani | Agricultural Crop Trading Platform
+</footer>
+
+
+<script>
+
+    const ORDER_API = "/api/orders";
+
+
+    // GET STATUS CLASS
+
+    function getStatusClass(status) {
+
+        switch (status) {
+
+            case "CONFIRMED":
+                return "confirmed";
+
+            case "READY_FOR_PICKUP":
+                return "ready";
+
+            case "COMPLETED":
+                return "completed";
+
+            case "CANCELLED":
+                return "cancelled";
+
+            default:
+                return "pending";
+        }
+    }
+
+
+    // CREATE STATUS BADGE
+
+    function createStatusBadge(status) {
+
+        const badge = document.createElement("span");
+
+        badge.className = "status " + getStatusClass(status);
+
+        badge.textContent = status.replaceAll("_", " ");
+
+        return badge;
+    }
+
+
+    // LOAD ALL ORDERS
+
+    async function loadOrders() {
+
+        const container = document.getElementById("ordersTable");
+        const ordersMessage = document.getElementById("ordersMessage");
+
+        container.innerHTML = '<p class="empty-message">Loading orders...</p>';
+        ordersMessage.textContent = "";
+
+        try {
+
+            const response = await fetch(ORDER_API);
+
+            if (!response.ok) {
+                throw new Error("Unable to load orders.");
+            }
+
+            const data = await response.json();
+
+            displayOrders(data);
+
+        } catch (error) {
+
+            console.error(error);
+
+            container.innerHTML =
+                '<p class="empty-message">Unable to load orders. Make sure Spring Boot is running.</p>';
+        }
+    }
+
+
+    // DISPLAY ALL ORDERS
+
+    function displayOrders(data) {
+
+        const container = document.getElementById("ordersTable");
+
+        container.innerHTML = "";
+
+        const orders = Array.isArray(data) ? data : (data.content || []);
+
+        if (orders.length === 0) {
+
+            container.innerHTML =
+                '<p class="empty-message">No orders available yet.</p>';
+
+            return;
+        }
+
+        const tableWrapper = document.createElement("div");
+        tableWrapper.className = "table-wrapper";
+
+        const table = document.createElement("table");
+
+        table.innerHTML = `
+            <thead>
+                <tr>
+                    <th>Order ID</th>
+                    <th>Crop ID</th>
+                    <th>Buyer Name</th>
+                    <th>Quantity</th>
+                    <th>Order Status</th>
+                    <th>Update Status</th>
+                </tr>
+            </thead>
+            <tbody></tbody>
+        `;
+
+        const tbody = table.querySelector("tbody");
+
+        orders.forEach(order => {
+
+            const row = document.createElement("tr");
+
+            const currentStatus = (order.status || "PENDING").toUpperCase();
+
+            const idCell = document.createElement("td");
+            idCell.textContent = order.id;
+
+            const cropCell = document.createElement("td");
+            cropCell.textContent = order.cropId;
+
+            const buyerCell = document.createElement("td");
+            buyerCell.textContent = order.buyerName;
+
+            const quantityCell = document.createElement("td");
+            quantityCell.textContent = order.quantity;
+
+            const statusCell = document.createElement("td");
+            statusCell.appendChild(createStatusBadge(currentStatus));
+
+            const updateCell = document.createElement("td");
+            updateCell.className = "status-cell";
+
+            let nextStatuses = [];
+
+            switch (currentStatus) {
+
+                case "PENDING":
+                    nextStatuses = ["CONFIRMED", "CANCELLED"];
+                    break;
+
+                case "CONFIRMED":
+                    nextStatuses = ["READY_FOR_PICKUP", "CANCELLED"];
+                    break;
+
+                case "READY_FOR_PICKUP":
+                    nextStatuses = ["COMPLETED"];
+                    break;
+
+                default:
+                    nextStatuses = [];
+            }
+
+            if (nextStatuses.length > 0) {
+
+                const select = document.createElement("select");
+
+                select.className = "status-select";
+                select.id = "status-" + order.id;
+
+                nextStatuses.forEach(status => {
+
+                    const option = document.createElement("option");
+
+                    option.value = status;
+                    option.textContent = status.replaceAll("_", " ");
+
+                    select.appendChild(option);
+
+                });
+
+                const updateButton = document.createElement("button");
+
+                updateButton.type = "button";
+                updateButton.className = "btn";
+                updateButton.textContent = "Update";
+
+                updateButton.addEventListener("click", () => {
+                    updateOrderStatus(order.id);
+                });
+
+                updateCell.appendChild(select);
+                updateCell.appendChild(updateButton);
+
+            } else {
+
+                updateCell.textContent = "No further updates";
+
+            }
+
+            row.append(
+                idCell,
+                cropCell,
+                buyerCell,
+                quantityCell,
+                statusCell,
+                updateCell
+            );
+
+            tbody.appendChild(row);
+
+        });
+
+        tableWrapper.appendChild(table);
+        container.appendChild(tableWrapper);
+
+    }
+
+
+    // UPDATE ORDER STATUS
+
+    async function updateOrderStatus(orderId) {
+
+        const select = document.getElementById("status-" + orderId);
+
+        if (!select) return;
+
+        const newStatus = select.value;
+
+        const updateMessage = document.getElementById("ordersMessage");
+
+        try {
+
+            const response = await fetch(
+                `${ORDER_API}/${orderId}/status?status=${encodeURIComponent(newStatus)}`,
+                {
+                    method: "PUT"
+                }
+            );
+
+            if (!response.ok) {
+
+                const errorText = await response.text();
+
+                throw new Error(errorText || "Unable to update order status.");
+            }
+
+            await loadOrders();
+
+            updateMessage.style.color = "#27823e";
+
+            updateMessage.textContent =
+                "Order #" + orderId + " status updated to " +
+                newStatus.replaceAll("_", " ") + ".";
+
+            const trackingName = document
+                .getElementById("trackingBuyerName")
+                .value.trim();
+
+            if (trackingName) {
+                await trackBuyerOrders();
+            }
+
+        } catch (error) {
+
+            console.error(error);
+
+            updateMessage.style.color = "#c62828";
+            updateMessage.textContent = "Error: " + error.message;
+
+        }
+    }
+
+
+    // PLACE NEW ORDER
+
+    document.getElementById("orderForm")
+        .addEventListener("submit", async function(event) {
+
+            event.preventDefault();
+
+            const message = document.getElementById("message");
+
+            const order = {
+
+                cropId: parseInt(
+                    document.getElementById("cropId").value,
+                    10
+                ),
+
+                buyerName: document
+                    .getElementById("buyerName")
+                    .value.trim(),
+
+                quantity: parseFloat(
+                    document.getElementById("orderQuantity").value
+                )
+
+            };
+
+            try {
+
+                const response = await fetch(ORDER_API, {
+
+                    method: "POST",
+
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+
+                    body: JSON.stringify(order)
+
+                });
+
+                if (!response.ok) {
+
+                    const errorText = await response.text();
+
+                    throw new Error(errorText || "Unable to place order.");
+                }
+
+                await response.json();
+
+                message.style.color = "#27823e";
+                message.textContent = "✓ Order placed successfully!";
+
+                document.getElementById("orderForm").reset();
+
+                await loadOrders();
+
+            } catch (error) {
+
+                console.error(error);
+
+                message.style.color = "#c62828";
+                message.textContent = "Error: " + error.message;
+
+            }
+
+        });
+
+
+    // BUYER ORDER TRACKING
+
+    async function trackBuyerOrders() {
+
+        const buyerName = document
+            .getElementById("trackingBuyerName")
+            .value.trim();
+
+        const message = document.getElementById("trackingMessage");
+
+        const container = document.getElementById("buyerOrdersTable");
+
+        container.innerHTML = "";
+        message.textContent = "";
+
+        if (!buyerName) {
+
+            message.style.color = "#c62828";
+            message.textContent = "Please enter your buyer name.";
+
+            return;
+        }
+
+        try {
+
+            const response = await fetch(
+                `${ORDER_API}/buyer/${encodeURIComponent(buyerName)}`
+            );
+
+            if (!response.ok) {
+                throw new Error("Unable to retrieve your orders.");
+            }
+
+            const orders = await response.json();
+
+            if (!Array.isArray(orders) || orders.length === 0) {
+
+                message.style.color = "#c62828";
+                message.textContent = "No orders found for this buyer.";
+
+                return;
+            }
+
+            message.style.color = "#27823e";
+            message.textContent = orders.length + " order(s) found.";
+
+            const tableWrapper = document.createElement("div");
+            tableWrapper.className = "table-wrapper";
+
+            const table = document.createElement("table");
+
+            table.innerHTML = `
+                <thead>
+                    <tr>
+                        <th>Order ID</th>
+                        <th>Crop ID</th>
+                        <th>Quantity</th>
+                        <th>Order Status</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            `;
+
+            const tbody = table.querySelector("tbody");
+
+            orders.forEach(order => {
+
+                const row = document.createElement("tr");
+
+                const idCell = document.createElement("td");
+                idCell.textContent = order.id;
+
+                const cropCell = document.createElement("td");
+                cropCell.textContent = order.cropId;
+
+                const quantityCell = document.createElement("td");
+                quantityCell.textContent = order.quantity;
+
+                const statusCell = document.createElement("td");
+
+                const status = (order.status || "PENDING").toUpperCase();
+
+                statusCell.appendChild(createStatusBadge(status));
+
+                row.append(
+                    idCell,
+                    cropCell,
+                    quantityCell,
+                    statusCell
+                );
+
+                tbody.appendChild(row);
+
+            });
+
+            tableWrapper.appendChild(table);
+            container.appendChild(tableWrapper);
+
+        } catch (error) {
+
+            console.error(error);
+
+            message.style.color = "#c62828";
+            message.textContent = "Error: " + error.message;
+
+        }
+    }
+
+
+    // INITIAL LOAD
+
+    loadOrders();
+
+</script>
+
+</body>
+</html>

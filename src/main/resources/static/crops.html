@@ -1,0 +1,1053 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KrishiVaani | Agricultural Marketplace</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f6f8f3;
+    color: #29382d;
+}
+
+/* HEADER */
+header {
+    background: #1e5631;
+    color: white;
+    padding: 17px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+}
+
+nav {
+    display: flex;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+nav a:hover {
+    color: #c8e6c9;
+}
+
+/* MAIN */
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 38px auto;
+}
+
+.page-heading {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.page-heading h1 {
+    color: #205c35;
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+.page-heading p {
+    color: #718071;
+    font-size: 15px;
+}
+
+/* ACTION BAR */
+.actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 18px;
+    flex-wrap: wrap;
+    margin-bottom: 28px;
+}
+
+.search-area {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.search {
+    width: 270px;
+    padding: 13px;
+    border: 1px solid #dce4d9;
+    border-radius: 8px;
+    outline: none;
+    font-size: 14px;
+}
+
+.search:focus {
+    border-color: #36864b;
+}
+
+.voice-language {
+    padding: 12px;
+    border: 1px solid #dce4d9;
+    border-radius: 8px;
+    background: white;
+}
+
+.btn {
+    padding: 12px 17px;
+    border: none;
+    border-radius: 8px;
+    background: #287b40;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.btn:hover {
+    background: #1e5c32;
+}
+
+.voice-btn {
+    background: #2766a5;
+}
+
+.voice-btn:hover {
+    background: #194d82;
+}
+
+.voice-btn:disabled {
+    background: #999;
+    cursor: not-allowed;
+}
+
+.action-buttons {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+#voiceStatus {
+    width: 100%;
+    color: #2766a5;
+    font-size: 13px;
+    margin-top: 5px;
+}
+
+/* ADD CROP FORM */
+.add-crop-form {
+    display: none;
+    background: white;
+    padding: 28px;
+    border-radius: 13px;
+    box-shadow: 0 4px 18px rgba(30, 70, 40, 0.08);
+    margin-bottom: 30px;
+}
+
+.add-crop-form h2 {
+    color: #245b35;
+    margin-bottom: 22px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    color: #405442;
+    font-size: 14px;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #dce4d9;
+    border-radius: 8px;
+    outline: none;
+    font-size: 14px;
+}
+
+.form-group input:focus {
+    border-color: #36864b;
+}
+
+.cancel-btn {
+    background: #777;
+}
+
+.cancel-btn:hover {
+    background: #555;
+}
+
+#formMessage {
+    margin-top: 15px;
+    font-size: 14px;
+}
+
+/* LISTING HEADING */
+.listing-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.listing-heading h2 {
+    color: #245b35;
+    font-size: 21px;
+}
+
+.listing-heading span {
+    color: #7a897b;
+    font-size: 13px;
+}
+
+/* PRODUCT CARDS */
+.crop-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
+    gap: 23px;
+}
+
+.crop-card {
+    background: white;
+    border: 1px solid #e9eee7;
+    border-radius: 13px;
+    overflow: hidden;
+    box-shadow: 0 3px 13px rgba(0,0,0,0.05);
+    transition: 0.25s;
+}
+
+.crop-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 22px rgba(30, 80, 40, 0.12);
+}
+
+.crop-image {
+    width: 100%;
+    height: 185px;
+    display: block;
+    object-fit: cover;
+    background: #edf2e9;
+}
+
+.crop-details {
+    padding: 17px;
+}
+
+.crop-tag {
+    display: inline-block;
+    background: #eaf5e9;
+    color: #287b40;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.crop-details h3 {
+    color: #294c32;
+    font-size: 20px;
+    margin-bottom: 13px;
+    text-transform: capitalize;
+}
+
+.crop-info {
+    color: #68766a;
+    font-size: 13px;
+    line-height: 2;
+    border-top: 1px solid #edf0eb;
+    padding-top: 10px;
+}
+
+.crop-info strong {
+    color: #3d5141;
+}
+
+.crop-price {
+    color: #247a3c;
+    font-size: 23px;
+    font-weight: bold;
+    margin-top: 13px;
+}
+
+.crop-price-label {
+    color: #8a958b;
+    font-size: 11px;
+    margin-top: 3px;
+}
+
+.card-footer {
+    border-top: 1px solid #edf0eb;
+    margin-top: 15px;
+    padding-top: 13px;
+    color: #287b40;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+/* EMPTY AND ERROR MESSAGES */
+.empty-message {
+    grid-column: 1 / -1;
+    background: white;
+    padding: 35px;
+    text-align: center;
+    color: #718071;
+    border-radius: 12px;
+}
+
+footer {
+    margin-top: 55px;
+    background: #1e5631;
+    color: white;
+    padding: 24px;
+    text-align: center;
+    font-size: 13px;
+}
+
+@media(max-width: 650px) {
+    header {
+        justify-content: center;
+        text-align: center;
+    }
+
+    nav {
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .container {
+        width: 94%;
+        margin: 25px auto;
+    }
+
+    .search-area,
+    .action-buttons {
+        width: 100%;
+    }
+
+    .search {
+        width: 100%;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .crop-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .crop-image {
+        height: 125px;
+    }
+
+    .crop-details {
+        padding: 12px;
+    }
+
+    .crop-details h3 {
+        font-size: 17px;
+    }
+
+    .crop-price {
+        font-size: 19px;
+    }
+
+    .page-heading h1 {
+        font-size: 24px;
+    }
+}
+
+@media(max-width: 390px) {
+    .crop-container {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">🌾 KrishiVaani</div>
+
+    <nav>
+        <a href="/">Home</a>
+        <a href="/crops.html">Crops</a>
+        <a href="/orders.html">Orders</a>
+        <a href="/prediction.html">Price Prediction</a>
+    </nav>
+</header>
+
+<main class="container">
+
+    <div class="page-heading">
+        <h1>Fresh Crops Marketplace</h1>
+        <p>Explore agricultural products directly listed by farmers</p>
+    </div>
+
+    <!-- SEARCH AND ACTIONS -->
+    <div class="actions">
+
+        <div class="search-area">
+
+            <input
+                type="text"
+                id="searchInput"
+                class="search"
+                placeholder="🔍 Search crops..."
+            >
+
+            <select id="voiceLanguage" class="voice-language">
+                <option value="en-IN">English</option>
+                <option value="te-IN">తెలుగు (Telugu)</option>
+            </select>
+
+            <button
+                class="btn voice-btn"
+                id="voiceSearchButton"
+                onclick="startVoiceSearch()">
+                🎙️ Voice Search
+            </button>
+
+            <p id="voiceStatus" aria-live="polite">
+                Select a language and click Voice Search.
+            </p>
+
+        </div>
+
+        <div class="action-buttons">
+
+            <button class="btn" onclick="loadCrops()">
+                ↻ Refresh
+            </button>
+
+            <button class="btn" onclick="showAddCropForm()">
+                + Add Crop
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- ADD CROP FORM -->
+    <div id="addCropForm" class="add-crop-form">
+
+        <h2>🌱 Add New Crop Listing</h2>
+
+        <form id="cropForm">
+
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label for="cropName">Crop Name</label>
+                    <input
+                        type="text"
+                        id="cropName"
+                        required
+                        placeholder="Example: Onion">
+                </div>
+
+                <div class="form-group">
+                    <label for="quantity">Quantity</label>
+                    <input
+                        type="number"
+                        id="quantity"
+                        required
+                        min="0.01"
+                        step="0.01"
+                        placeholder="Example: 100">
+                </div>
+
+                <div class="form-group">
+                    <label for="price">Price (₹)</label>
+                    <input
+                        type="number"
+                        id="price"
+                        required
+                        min="0.01"
+                        step="0.01"
+                        placeholder="Example: 3200">
+                </div>
+
+                <div class="form-group">
+                    <label for="farmerName">Farmer Name</label>
+                    <input
+                        type="text"
+                        id="farmerName"
+                        required
+                        placeholder="Example: Ravi Kumar">
+                </div>
+
+            </div>
+
+            <button type="submit" class="btn">
+                Add Crop Listing
+            </button>
+
+            <button
+                type="button"
+                class="btn cancel-btn"
+                onclick="hideAddCropForm()">
+                Cancel
+            </button>
+
+        </form>
+
+        <p id="formMessage"></p>
+
+    </div>
+
+    <!-- CROP LIST -->
+    <div class="listing-heading">
+        <h2>Available Crops</h2>
+        <span id="cropCount">Loading listings...</span>
+    </div>
+
+    <div id="cropContainer" class="crop-container">
+        <div class="empty-message">Loading crop listings...</div>
+    </div>
+
+</main>
+
+<footer>
+    © 2026 KrishiVaani | Voice-Enabled Agricultural Trading Platform
+</footer>
+
+<script>
+
+const API_URL = "/api/crops";
+
+let allCrops = [];
+
+/* CROP IMAGE COLLECTION */
+
+const cropImages = {
+    onion: "https://images.pexels.com/photos/10899480/pexels-photo-10899480.jpeg?auto=compress&cs=tinysrgb&w=900",
+    potato: "https://images.pexels.com/photos/13274212/pexels-photo-13274212.jpeg?auto=compress&cs=tinysrgb&w=900",
+    tomato: "https://images.unsplash.com/photo-1546094096-0df4bcaaa337?auto=format&fit=crop&w=900&q=80",
+    rice: "https://images.unsplash.com/photo-1586201375761-83865001e31c?auto=format&fit=crop&w=900&q=80",
+    wheat: "https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=900&q=80",
+    maize: "https://images.unsplash.com/photo-1551754655-cd27e38d2076?auto=format&fit=crop&w=900&q=80",
+    corn: "https://images.unsplash.com/photo-1551754655-cd27e38d2076?auto=format&fit=crop&w=900&q=80",
+    carrot: "https://images.unsplash.com/photo-1445282768818-728615cc910a?auto=format&fit=crop&w=900&q=80",
+    cotton: "https://images.unsplash.com/photo-1594897030264-ab7d87efc473?auto=format&fit=crop&w=900&q=80",
+    chilli: "https://images.unsplash.com/photo-1588252303782-cb80119abd6d?auto=format&fit=crop&w=900&q=80"
+};
+
+const defaultCropImage =
+    "https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=900&q=80";
+
+function getCropImage(name) {
+
+    const cropName = String(name || "").toLowerCase().trim();
+
+    return cropImages[cropName] || defaultCropImage;
+
+}
+
+/* LOAD CROPS */
+
+function loadCrops() {
+
+    const container = document.getElementById("cropContainer");
+
+    container.innerHTML =
+        '<div class="empty-message">Loading crop listings...</div>';
+
+   fetch(`${API_URL}?page=0&size=100`)
+
+        .then(response => {
+
+            if (!response.ok) {
+                throw new Error("Failed to load crops");
+            }
+
+            return response.json();
+
+        })
+
+        .then(data => {
+
+            allCrops = data.content || data || [];
+
+            displayCrops(allCrops);
+
+        })
+
+        .catch(error => {
+
+            console.error(error);
+
+            container.innerHTML =
+                '<div class="empty-message">Unable to load crops. Make sure Spring Boot is running.</div>';
+
+            document.getElementById("cropCount").textContent =
+                "Unable to load listings";
+
+        });
+
+}
+
+/* DISPLAY PRODUCT CARDS */
+
+function escapeHTML(value) {
+
+    return String(value ?? "").replace(/[&<>"']/g, character => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+    })[character]);
+
+}
+
+function displayCrops(data) {
+
+    const container = document.getElementById("cropContainer");
+
+    container.innerHTML = "";
+
+    if (!data || data.length === 0) {
+
+        container.innerHTML =
+            '<div class="empty-message">No crops available. Add the first crop listing!</div>';
+
+        document.getElementById("cropCount").textContent =
+            "0 listings";
+
+        return;
+
+    }
+
+    data.forEach(crop => {
+
+        const name = escapeHTML(crop.cropName);
+        const farmer = escapeHTML(crop.farmerName);
+        const quantity = escapeHTML(crop.quantity);
+        const price = Number(crop.price);
+
+        const card = document.createElement("div");
+
+        card.className = "crop-card";
+
+        const image = getCropImage(crop.cropName);
+
+        card.innerHTML = `
+
+            <img
+                class="crop-image"
+                src="${image}"
+                alt="${name}"
+                loading="lazy"
+                onerror="this.onerror=null; this.src='${defaultCropImage}'"
+            >
+
+            <div class="crop-details">
+
+                <span class="crop-tag">FARMER LISTING</span>
+
+                <h3>${name}</h3>
+
+                <div class="crop-info">
+
+                    <div>👨‍🌾 Farmer: <strong>${farmer}</strong></div>
+
+                    <div>📦 Available Quantity: <strong>${quantity}</strong></div>
+
+                </div>
+
+                <div class="crop-price">
+                    ₹${Number.isFinite(price) ? price.toFixed(2) : "N/A"}
+                </div>
+
+                <div class="crop-price-label">
+                    Listed price
+                </div>
+
+                <div class="card-footer">
+                    ✓ Listed by farmer
+                </div>
+
+            </div>
+
+        `;
+
+        container.appendChild(card);
+
+    });
+
+    document.getElementById("cropCount").textContent =
+        data.length + (data.length === 1 ? " listing" : " listings");
+
+    filterCrops();
+
+}
+
+/* TEXT SEARCH */
+
+document
+    .getElementById("searchInput")
+    .addEventListener("input", filterCrops);
+
+function filterCrops() {
+
+    const searchText =
+        document.getElementById("searchInput")
+            .value.toLowerCase().trim();
+
+    const filteredCrops = allCrops.filter(crop =>
+        String(crop.cropName || "")
+            .toLowerCase()
+            .includes(searchText)
+    );
+
+    // Display matching products without changing the saved listings.
+    const container = document.getElementById("cropContainer");
+
+    if (filteredCrops.length === 0) {
+
+        container.innerHTML =
+            '<div class="empty-message">No matching crops found.</div>';
+
+    } else {
+
+        displayFilteredCards(filteredCrops);
+
+    }
+
+    document.getElementById("cropCount").textContent =
+        filteredCrops.length + " matching listing(s)";
+
+}
+
+function displayFilteredCards(data) {
+
+    const container = document.getElementById("cropContainer");
+
+    container.innerHTML = "";
+
+    data.forEach(crop => {
+
+        const name = escapeHTML(crop.cropName);
+        const farmer = escapeHTML(crop.farmerName);
+        const quantity = escapeHTML(crop.quantity);
+        const price = Number(crop.price);
+
+        const card = document.createElement("div");
+        card.className = "crop-card";
+
+        card.innerHTML = `
+
+            <img
+                class="crop-image"
+                src="${getCropImage(crop.cropName)}"
+                alt="${name}"
+                loading="lazy"
+                onerror="this.onerror=null; this.src='${defaultCropImage}'"
+            >
+
+            <div class="crop-details">
+
+                <span class="crop-tag">FARMER LISTING</span>
+
+                <h3>${name}</h3>
+
+                <div class="crop-info">
+                    <div>👨‍🌾 Farmer: <strong>${farmer}</strong></div>
+                    <div>📦 Available Quantity: <strong>${quantity}</strong></div>
+                </div>
+
+                <div class="crop-price">
+                    ₹${Number.isFinite(price) ? price.toFixed(2) : "N/A"}
+                </div>
+
+                <div class="crop-price-label">Listed price</div>
+
+                <div class="card-footer">✓ Listed by farmer</div>
+
+            </div>
+
+        `;
+
+        container.appendChild(card);
+
+    });
+
+}
+
+/* TELUGU CROP NAME MAPPING */
+
+const teluguCropNames = {
+
+    "వరి": "rice",
+    "బియ్యం": "rice",
+    "ధాన్యం": "rice",
+
+    "గోధుమ": "wheat",
+    "గోధుమలు": "wheat",
+
+    "ఉల్లిపాయ": "onion",
+    "ఉల్లిపాయలు": "onion",
+
+    "బంగాళాదుంప": "potato",
+    "ఆలుగడ్డ": "potato",
+
+    "టమాటా": "tomato",
+    "టమోటా": "tomato",
+
+    "మొక్కజొన్న": "maize",
+    "జొన్న": "sorghum",
+
+    "పత్తి": "cotton",
+    "మిరప": "chilli",
+    "మిర్చి": "chilli"
+
+};
+
+function convertTeluguCropName(text) {
+
+    const cleanedText = text.trim().toLowerCase();
+
+    return teluguCropNames[cleanedText] || cleanedText;
+
+}
+
+/* VOICE SEARCH */
+
+function startVoiceSearch() {
+
+    const SpeechRecognition =
+        window.SpeechRecognition ||
+        window.webkitSpeechRecognition;
+
+    const status = document.getElementById("voiceStatus");
+
+    const button = document.getElementById("voiceSearchButton");
+
+    if (!SpeechRecognition) {
+
+        status.textContent =
+            "Voice search is not supported in this browser. Please try Google Chrome.";
+
+        return;
+
+    }
+
+    const recognition = new SpeechRecognition();
+
+    recognition.lang =
+        document.getElementById("voiceLanguage").value;
+
+    recognition.continuous = false;
+    recognition.interimResults = false;
+    recognition.maxAlternatives = 1;
+
+    button.disabled = true;
+
+    status.textContent =
+        "🎙️ Listening... Please speak the crop name.";
+
+    recognition.onresult = function(event) {
+
+        const spokenText = event.results[0][0].transcript;
+
+        let searchText = spokenText;
+
+        if (recognition.lang === "te-IN") {
+            searchText = convertTeluguCropName(spokenText);
+        }
+
+        document.getElementById("searchInput").value = searchText;
+
+        document.getElementById("searchInput")
+            .dispatchEvent(new Event("input"));
+
+        status.textContent =
+            "✅ You said: " + spokenText +
+            " | Searching for: " + searchText;
+
+    };
+
+    recognition.onerror = function(event) {
+
+        console.error("Voice recognition error:", event.error);
+
+        status.textContent =
+            "Voice search error: " + event.error +
+            ". Please try again.";
+
+    };
+
+    recognition.onend = function() {
+
+        button.disabled = false;
+
+    };
+
+    try {
+
+        recognition.start();
+
+    } catch (error) {
+
+        button.disabled = false;
+
+        status.textContent =
+            "Unable to start microphone. Please try again.";
+
+        console.error(error);
+
+    }
+
+}
+
+/* ADD CROP FORM */
+
+function showAddCropForm() {
+
+    document.getElementById("addCropForm").style.display = "block";
+
+    document.getElementById("addCropForm").scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+    });
+
+}
+
+function hideAddCropForm() {
+
+    document.getElementById("addCropForm").style.display = "none";
+
+    document.getElementById("cropForm").reset();
+
+    document.getElementById("formMessage").textContent = "";
+
+}
+
+/* SAVE NEW CROP */
+
+document
+    .getElementById("cropForm")
+    .addEventListener("submit", function(event) {
+
+        event.preventDefault();
+
+        const crop = {
+
+            cropName:
+                document.getElementById("cropName").value,
+
+            quantity:
+                parseFloat(document.getElementById("quantity").value),
+
+            price:
+                parseFloat(document.getElementById("price").value),
+
+            farmerName:
+                document.getElementById("farmerName").value
+
+        };
+
+        const message = document.getElementById("formMessage");
+
+        message.textContent = "Saving crop listing...";
+        message.style.color = "#287b40";
+
+        fetch(API_URL, {
+
+            method: "POST",
+
+            headers: {
+                "Content-Type": "application/json"
+            },
+
+            body: JSON.stringify(crop)
+
+        })
+
+        .then(async response => {
+
+            if (!response.ok) {
+
+                const error = await response.json();
+
+                throw new Error(
+                    Object.values(error).join(", ")
+                );
+
+            }
+
+            return response.json();
+
+        })
+
+        .then(data => {
+
+            message.textContent =
+                "✅ Crop added successfully!";
+
+            message.style.color = "green";
+
+            document.getElementById("cropForm").reset();
+
+            setTimeout(() => {
+
+                hideAddCropForm();
+
+                loadCrops();
+
+            }, 1000);
+
+        })
+
+        .catch(error => {
+
+            message.textContent =
+                "❌ " + error.message;
+
+            message.style.color = "red";
+
+        });
+
+    });
+
+/* INITIAL LOAD */
+
+loadCrops();
+
+</script>
+
+</body>
+</html>

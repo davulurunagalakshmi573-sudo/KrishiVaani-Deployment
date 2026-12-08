@@ -1,0 +1,626 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KrishiVaani - Smart Agricultural Trading</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+
+        body {
+            background: #f5f8f3;
+            color: #26352a;
+        }
+
+        /* NAVIGATION */
+
+        header {
+            background: white;
+            padding: 18px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 800;
+            color: #236b36;
+        }
+
+        .tagline {
+            font-size: 12px;
+            color: #829184;
+            margin-top: 3px;
+        }
+
+        nav {
+            display: flex;
+            gap: 28px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: #435347;
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 600;
+            transition: 0.2s;
+        }
+
+        nav a:hover,
+        nav a.active {
+            color: #23813c;
+        }
+
+        /* HERO SECTION */
+
+        .hero {
+            min-height: 530px;
+            padding: 65px 8%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 45px;
+            background: linear-gradient(120deg, #e5f4e4, #f7fbf3);
+        }
+
+        .hero-text {
+            max-width: 590px;
+        }
+
+        .hero-tag {
+            display: inline-block;
+            background: #d5ecd7;
+            color: #28733a;
+            padding: 9px 16px;
+            border-radius: 30px;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            margin-bottom: 20px;
+        }
+
+        .hero-text h1 {
+            color: #185c2b;
+            font-size: 49px;
+            line-height: 1.2;
+            margin-bottom: 18px;
+        }
+
+        .hero-text h1 span {
+            color: #36944a;
+        }
+
+        .hero-text h2 {
+            color: #526b57;
+            font-size: 22px;
+            font-weight: 600;
+            margin-bottom: 16px;
+        }
+
+        .hero-text p {
+            font-size: 16px;
+            line-height: 1.8;
+            color: #68796b;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+            margin-top: 30px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 14px 24px;
+            border-radius: 9px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 14px;
+            transition: 0.2s;
+        }
+
+        .primary {
+            background: #27823e;
+            color: white;
+        }
+
+        .primary:hover {
+            background: #1b612e;
+            transform: translateY(-2px);
+        }
+
+        .secondary {
+            background: white;
+            border: 1px solid #27823e;
+            color: #27823e;
+        }
+
+        .secondary:hover {
+            background: #edf7ed;
+            transform: translateY(-2px);
+        }
+
+        /* HERO IMAGE */
+
+        .hero-image {
+            width: 46%;
+            max-width: 540px;
+            min-width: 300px;
+            height: 350px;
+            border-radius: 22px;
+            background-image:
+                linear-gradient(rgba(20,60,20,0.08), rgba(20,60,20,0.08)),
+                url('https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=1100');
+            background-size: cover;
+            background-position: center;
+            box-shadow: 0 12px 30px rgba(0,0,0,0.13);
+        }
+
+        /* INTRO STRIP */
+
+        .intro-strip {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            padding: 35px 8%;
+            background: white;
+            text-align: center;
+        }
+
+        .intro-item h3 {
+            color: #26733a;
+            font-size: 19px;
+            margin-bottom: 7px;
+        }
+
+        .intro-item p {
+            color: #7a897b;
+            font-size: 13px;
+        }
+
+        /* FEATURES */
+
+        .features {
+            padding: 65px 8%;
+            text-align: center;
+        }
+
+        .section-tag {
+            color: #39934d;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            margin-bottom: 10px;
+        }
+
+        .features h2 {
+            color: #1b5e20;
+            font-size: 31px;
+            margin-bottom: 12px;
+        }
+
+        .section-description {
+            color: #758477;
+            font-size: 15px;
+            margin-bottom: 38px;
+            line-height: 1.6;
+        }
+
+        .feature-container {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 22px;
+        }
+
+        .feature {
+            background: white;
+            padding: 28px 22px;
+            border-radius: 15px;
+            box-shadow: 0 4px 18px rgba(0,0,0,0.05);
+            border: 1px solid #edf1e9;
+            transition: 0.25s;
+        }
+
+        .feature:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 9px 22px rgba(0,0,0,0.09);
+        }
+
+        .feature-icon {
+            width: 65px;
+            height: 65px;
+            background: #e9f5e9;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            margin: 0 auto 18px;
+        }
+
+        .feature h3 {
+            color: #286d39;
+            font-size: 17px;
+            margin-bottom: 12px;
+        }
+
+        .feature p {
+            color: #778477;
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        /* HOW IT WORKS */
+
+        .how-it-works {
+            padding: 60px 8%;
+            background: #eaf4e8;
+            text-align: center;
+        }
+
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            margin-top: 35px;
+        }
+
+        .step {
+            background: white;
+            padding: 28px 20px;
+            border-radius: 14px;
+        }
+
+        .step-number {
+            width: 42px;
+            height: 42px;
+            background: #27823e;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0 auto 15px;
+            font-weight: 800;
+        }
+
+        .step h3 {
+            color: #286d39;
+            margin-bottom: 10px;
+            font-size: 17px;
+        }
+
+        .step p {
+            color: #758477;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        /* BOTTOM CALL TO ACTION */
+
+        .cta {
+            margin: 55px 8%;
+            padding: 42px 25px;
+            background: linear-gradient(120deg, #246b36, #39934d);
+            color: white;
+            text-align: center;
+            border-radius: 18px;
+        }
+
+        .cta h2 {
+            font-size: 27px;
+            margin-bottom: 12px;
+        }
+
+        .cta p {
+            font-size: 14px;
+            color: #e3f2e4;
+            margin-bottom: 22px;
+        }
+
+        .cta .btn {
+            background: white;
+            color: #26733a;
+        }
+
+        .cta .btn:hover {
+            background: #edf7ed;
+        }
+
+        /* FOOTER */
+
+        footer {
+            background: #174f2b;
+            color: white;
+            text-align: center;
+            padding: 24px;
+            font-size: 14px;
+        }
+
+        /* RESPONSIVE */
+
+        @media(max-width: 950px) {
+            .feature-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .hero {
+                padding: 50px 6%;
+            }
+
+            .hero-text h1 {
+                font-size: 40px;
+            }
+        }
+
+        @media(max-width: 700px) {
+            header {
+                padding: 18px 5%;
+            }
+
+            nav {
+                gap: 15px;
+            }
+
+            .hero {
+                flex-direction: column;
+                text-align: center;
+                padding: 45px 6%;
+            }
+
+            .hero-text h1 {
+                font-size: 35px;
+            }
+
+            .hero-image {
+                width: 100%;
+                min-width: 0;
+                height: 260px;
+            }
+
+            .buttons {
+                justify-content: center;
+            }
+
+            .intro-strip {
+                grid-template-columns: 1fr;
+                gap: 25px;
+            }
+
+            .feature-container,
+            .steps {
+                grid-template-columns: 1fr;
+            }
+
+            .features,
+            .how-it-works {
+                padding: 45px 6%;
+            }
+
+            .cta {
+                margin: 35px 5%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+
+    <div>
+        <div class="logo">🌾 KrishiVaani</div>
+        <div class="tagline">Smart Agricultural Trading Platform</div>
+    </div>
+
+    <nav>
+        <a href="/" class="active">Home</a>
+        <a href="/crops.html">Crops</a>
+        <a href="/orders.html">Orders</a>
+        <a href="/prediction.html">Price Prediction</a>
+    </nav>
+
+</header>
+
+
+<!-- HERO -->
+
+<section class="hero">
+
+    <div class="hero-text">
+
+        <div class="hero-tag">SMARTER FARMING. BETTER TRADING.</div>
+
+        <h1>Welcome to <span>KrishiVaani</span></h1>
+
+        <h2>Connecting Farmers and Buyers</h2>
+
+        <p>
+            A digital agricultural marketplace that helps farmers
+            showcase their crops, connect directly with buyers and
+            explore estimated market prices through machine learning.
+            Making agricultural trading simpler, smarter and more accessible.
+        </p>
+
+        <div class="buttons">
+
+            <a href="/crops.html" class="btn primary">
+                Explore Crops →
+            </a>
+
+            <a href="/prediction.html" class="btn secondary">
+                Predict Crop Price
+            </a>
+
+        </div>
+
+    </div>
+
+    <div class="hero-image"></div>
+
+</section>
+
+
+<!-- INTRO STRIP -->
+
+<section class="intro-strip">
+
+    <div class="intro-item">
+        <h3>🌱 Direct Marketplace</h3>
+        <p>Connect farmers and buyers</p>
+    </div>
+
+    <div class="intro-item">
+        <h3>📊 Smart Insights</h3>
+        <p>Explore estimated crop prices</p>
+    </div>
+
+    <div class="intro-item">
+        <h3>📦 Easy Orders</h3>
+        <p>Place and track crop orders</p>
+    </div>
+
+</section>
+
+
+<!-- FEATURES -->
+
+<section class="features">
+
+    <div class="section-tag">WHAT WE OFFER</div>
+
+    <h2>Platform Features</h2>
+
+    <p class="section-description">
+        Everything you need to make agricultural trading easier and more accessible.
+    </p>
+
+    <div class="feature-container">
+
+        <div class="feature">
+            <div class="feature-icon">🌱</div>
+            <h3>Crop Listing</h3>
+            <p>
+                Farmers can add and manage available crops,
+                quantities and prices on the marketplace.
+            </p>
+        </div>
+
+        <div class="feature">
+            <div class="feature-icon">🔎</div>
+            <h3>Crop Search</h3>
+            <p>
+                Buyers can explore available agricultural
+                products and find suitable crop listings.
+            </p>
+        </div>
+
+        <div class="feature">
+            <div class="feature-icon">📦</div>
+            <h3>Order Management</h3>
+            <p>
+                Buyers can place orders while farmers
+                manage and update order status.
+            </p>
+        </div>
+
+        <div class="feature">
+            <div class="feature-icon">📈</div>
+            <h3>Price Prediction</h3>
+            <p>
+                XGBoost-based machine learning estimates
+                crop modal prices using historical data.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- HOW IT WORKS -->
+
+<section class="how-it-works">
+
+    <div class="section-tag">SIMPLE AND ACCESSIBLE</div>
+
+    <h2>How KrishiVaani Works</h2>
+
+    <p class="section-description">
+        A simple process for connecting agricultural sellers and buyers.
+    </p>
+
+    <div class="steps">
+
+        <div class="step">
+            <div class="step-number">1</div>
+            <h3>Explore Crop Listings</h3>
+            <p>
+                Browse available crops or add your own
+                crop details to the marketplace.
+            </p>
+        </div>
+
+        <div class="step">
+            <div class="step-number">2</div>
+            <h3>Place an Order</h3>
+            <p>
+                Buyers can select a crop listing and
+                place an order with the required quantity.
+            </p>
+        </div>
+
+        <div class="step">
+            <div class="step-number">3</div>
+            <h3>Track Order Status</h3>
+            <p>
+                Check order progress as the farmer
+                updates its status.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- CALL TO ACTION -->
+
+<section class="cta">
+
+    <h2>Explore Smarter Agricultural Trading</h2>
+
+    <p>
+        Discover crop listings and explore machine-learning-based price estimates.
+    </p>
+
+    <a href="/crops.html" class="btn">
+        Explore Marketplace →
+    </a>
+
+</section>
+
+
+<footer>
+
+    <p>
+        © 2026 KrishiVaani | Agricultural Crop Trading & Distribution System
+    </p>
+
+</footer>
+
+</body>
+</html>
